@@ -26,7 +26,7 @@
 <p><a href="politica-de-privacidad.html">Leer en español</a></p>
 <h1>Privacy Policy</h1>
 <p class="meta">Color Wizard Puzzle (Android) · Package <code>com.sb33games.colorwizardpuzzle</code><br>
-Last updated: November 30, 2026</p>
+Last updated: December 2, 2026</p>
 
 <p>This policy explains what information the Color Wizard Puzzle app ("the app") handles, why, and the choices you have.
 The app is published by <strong>SB33 Games</strong> ("we", "us").</p>
@@ -37,16 +37,21 @@ The app is published by <strong>SB33 Games</strong> ("we", "us").</p>
   <li>Your game progress and settings are stored only on your device. We do not run any server and do not receive this data.</li>
   <li>The app shows ads through <strong>Google AdMob</strong>. Google's advertising SDK collects some device data, described in section 3.</li>
   <li>Optional in-app purchases are processed by <strong>Google Play</strong>. We never see your payment details.</li>
-  <li>The app does not use analytics or crash-reporting tools of its own.</li>
+  <li>The app uses <strong>Google Analytics for Firebase</strong> to understand how the game is played and <strong>Firebase Remote Config</strong> to adjust it (for example difficulty or prices in Essences) without a new version. Both are Google services, described in section 4. The app has no crash-reporting tool.</li>
+  <li>If you allow it, the app sends you notifications: reminders prepared by your own device and news we send with <strong>Firebase Cloud Messaging</strong> (section 4). You can turn them off at any time.</li>
 </ul>
 
 <h2>2. Data stored on your device</h2>
 <p>The app saves the following on your device so you can continue playing:</p>
 <ul>
-  <li>Current level, Essences balance, hints and extra tubes in your inventory.</li>
+  <li>Current level, Essences balance, hints and extra spaces in your inventory, and the extra spaces added to the current level.</li>
+  <li>Counters used by the game: free extra spaces already used, play time towards the next special level, and special levels played.</li>
   <li>Settings: sound, vibration, reduced effects, color symbols, and whether you have seen the intro and tutorial.</li>
   <li>Purchases already delivered (for example "No ads") and their purchase confirmation tokens, so items are not delivered twice.</li>
   <li>Daily counters for reward videos.</li>
+  <li>Your Daily Challenge streak, the day of your last visit, and welcome-back bonuses already collected.</li>
+  <li>Play counters for the last 14 days (sessions, minutes, levels, levels with hints or restarts, and videos watched), used to adjust difficulty to how you play.</li>
+  <li>Pending and sent reminders, so the app never sends more than one a day or three a week.</li>
 </ul>
 <p>This data is not sent to us. Android may include it in your device backup to your Google account if backup is turned on in your device settings; that backup is managed by Google under your Google account settings.</p>
 
@@ -66,34 +71,49 @@ The app is published by <strong>SB33 Games</strong> ("we", "us").</p>
 <p><strong>Advertising ID.</strong> You can reset or delete your advertising ID in your Android settings (<em>Settings → Privacy → Ads</em>, or <em>Google → Ads</em>, depending on the device).</p>
 <p>If you buy "No ads" (or the starter pack), the banner and between-level ads stop. Reward videos remain available only when you ask for them.</p>
 
-<h2>4. In-app purchases (Google Play)</h2>
+<h2>4. Game statistics and remote settings (Google Firebase)</h2>
+<p>To learn how the game is played and to tune it without publishing a new version, the app uses Google Analytics for Firebase and Firebase Remote Config. They send the following to Google:</p>
+<table>
+  <tr><th>Data</th><th>Examples</th></tr>
+  <tr><td>App identifiers</td><td>A random app-instance ID and a Firebase installation ID, created by the app. They are used to count players and to deliver settings, not to identify you by name.</td></tr>
+  <tr><td>Game events</td><td>Levels started and finished (moves, time played, helps used), Essences earned and spent, reward videos and ads shown, tutorial progress, and purchases made in the app.</td></tr>
+  <tr><td>Player type</td><td>A category your device calculates from the counters in section 2 (for example "casual" or "struggling") and whether you are in the comparison group. It is used to tune the game for groups of players, not for a specific person.</td></tr>
+  <tr><td>Notification token</td><td>A random Firebase Cloud Messaging identifier used to send news to the app. It is only used if you allow notifications.</td></tr>
+  <tr><td>Usage and device information</td><td>Number and length of sessions, app version, device model, operating system, language, and approximate location (country or city) derived from the IP address.</td></tr>
+</table>
+<p>We use this information only to produce statistics about the game. The app sends no name, email, or contacts, and we do not sell this information. Google processes it as our service provider under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, and it is encrypted in transit. Where required by law (European Economic Area, United Kingdom, Switzerland), the choices you make in the consent message also apply to Google Analytics through Google Consent Mode.</p>
+
+<h2>5. In-app purchases (Google Play)</h2>
 <p>Purchases are handled by Google Play Billing. Google processes your payment under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. The app only receives confirmation of which product you bought and a purchase token, which it keeps on your device to deliver and restore your items.</p>
 
-<h2>5. Permissions</h2>
+<h2>6. Permissions</h2>
 <ul>
   <li><strong>Internet and network state:</strong> to load ads and connect to Google Play for purchases.</li>
   <li><strong>Advertising ID:</strong> used by the Google Mobile Ads SDK as described above.</li>
   <li><strong>Google Play billing:</strong> for in-app purchases.</li>
+  <li><strong>Notifications:</strong> on Android 13 or later the app asks after you win a few levels. You can decline or change it in the app's <em>Settings → Notifications</em> or in Android settings.</li>
+  <li><strong>Run at startup:</strong> so scheduled reminders stay active if you restart your phone.</li>
 </ul>
 <p>The app does not request location, camera, microphone, contacts, or storage permissions.</p>
 
-<h2>6. Children</h2>
+<h2>7. Children</h2>
 <p>The app is intended for players aged 13 and over and is not directed to children under 13. We do not knowingly collect personal information from children under 13. If you believe a child under 13 has provided personal information through the app, contact us and we will help remove it.</p>
 
-<h2>7. Keeping and deleting your data</h2>
+<h2>8. Keeping and deleting your data</h2>
 <ul>
   <li>Data on your device stays until you uninstall the app or clear its storage. <em>Settings → Reset progress</em> erases your level and Essences (purchases you own are kept).</li>
   <li>Data collected by Google's advertising SDK is kept and deleted according to Google's policies. You can reset your advertising ID at any time.</li>
+  <li>Game statistics from Google Analytics for Firebase are kept for the retention period set in our Analytics account, no longer than 14 months, and then deleted. Uninstalling the app removes its app-instance ID from your device.</li>
   <li>Because we hold no data about you on our side, there is no account to delete.</li>
 </ul>
 
-<h2>8. Your rights</h2>
+<h2>9. Your rights</h2>
 <p>Depending on where you live, you may have rights to access, correct, or delete personal data, or to object to its processing. For data processed by Google, use Google's tools or contact Google. For any question about this app, contact us at the address below.</p>
 
-<h2>9. Changes to this policy</h2>
-<p>If the app starts handling data differently, we will update this page and the "Last updated" date above.</p>
+<h2>10. Changes to this policy</h2>
+<p>If the app starts handling data differently, we will update this page and the "Last updated" date above. December 1, 2026: added section 4 (Google Firebase). December 2, 2026: notifications (local reminders and Firebase Cloud Messaging), Daily Challenge streak, play counters, and player type.</p>
 
-<h2>10. Contact</h2>
+<h2>11. Contact</h2>
 <p>Email: <a href="mailto:SB33.games@gmail.com">SB33.games@gmail.com</a></p>
 </body>
 </html>
