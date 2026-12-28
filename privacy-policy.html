@@ -48,6 +48,7 @@ Last updated: December 27, 2026</p>
   <li>The apps use <strong>Google Analytics for Firebase</strong> to understand how the games are played (section 4).</li>
   <li>The apps also use <strong>Firebase Crashlytics</strong> to receive crash reports (section 4).</li>
   <li><strong>Color Wizard Puzzle</strong> also uses <strong>Firebase Remote Config</strong> to adjust the game (for example difficulty or prices in Gems) without a new version and, if you allow it, sends you notifications: reminders prepared by your own device and news we send with <strong>Firebase Cloud Messaging</strong>. You can turn them off at any time.</li>
+  <li><strong>Tile Wizard Match</strong> and <strong>Block Wizard Blast!</strong> can show a reminder to come back and, if you ask for it, a notice when another SB33 Games game comes out. Your own device prepares them.</li>
   <li><strong>2048 Simple</strong> can notify you when another SB33 Games game comes out, but only if you ask for it. Your own device prepares that notification.</li>
 </ul>
 <table>
@@ -57,7 +58,7 @@ Last updated: December 27, 2026</p>
   <tr><td>Google Analytics for Firebase</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
   <tr><td>Firebase Crashlytics (crash reports)</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
   <tr><td>Firebase Remote Config</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
-  <tr><td>Notifications (Firebase Cloud Messaging and local reminders)</td><td>Yes</td><td>No</td><td>No</td><td>Only local, and only if you ask for them</td></tr>
+  <tr><td>Notifications (Firebase Cloud Messaging and local reminders)</td><td>Yes</td><td>Only local</td><td>Only local</td><td>Only local, and only if you ask for them</td></tr>
 </table>
 
 <h2>2. Data stored on your device</h2>
@@ -70,6 +71,7 @@ Last updated: December 27, 2026</p>
   <li>Counters used by the game: daily limits for reward videos and free helps, how many ads between levels you have seen, when we offered to remove ads and what you answered, so that offer is not repeated too often.</li>
   <li>Your Daily Challenge progress and streak, the day of your last visit, and welcome-back bonuses already collected.</li>
   <li><strong>Color Wizard Puzzle only:</strong> play counters for the last 14 days (sessions, minutes, levels, levels with hints or restarts, and videos watched), used to adjust difficulty to how you play, and pending and sent reminders, so the app never sends more than one a day or three a week.</li>
+  <li><strong>Tile Wizard Match and Block Wizard Blast! only:</strong> the games you asked to be notified about, and whether we already asked you about notifications and the home screen widget.</li>
   <li><strong>2048 Simple only:</strong> the game in progress and the best score for each board size, the last size you played, and the games you asked to be notified about.</li>
 </ul>
 <p>This data is not sent to us. Android may include it in your device backup to your Google account if backup is turned on in your device settings; that backup is managed by Google under your Google account settings.</p>
@@ -95,13 +97,13 @@ Last updated: December 27, 2026</p>
 <table>
   <tr><th>Data</th><th>Examples</th></tr>
   <tr><td>App identifiers</td><td>A random app-instance ID and a Firebase installation ID, created by the app. They are used to count players, group crash reports, and deliver settings, not to identify you by name.</td></tr>
-  <tr><td>Game events</td><td>Levels or games started and finished (score, moves, time played, helps used), currency earned and spent, helps and continues offered and used, reward videos and ads shown, tutorial progress, Daily Challenge progress, cosmetic items bought or equipped, shop visits and purchases made in the app, sharing a result card, and whether we showed you the remove-ads offer and what you chose.</td></tr>
+  <tr><td>Game events</td><td>Levels or games started and finished (score, moves, time played, helps used), currency earned and spent, helps and continues offered and used, reward videos and ads shown, tutorial progress, Daily Challenge progress, cosmetic items bought or equipped, shop visits and purchases made in the app, sharing a result card, notifications shown and opened and whether you allowed them, use of the home screen widget, other SB33 Games games you opened or asked about from the app, and whether we showed you the remove-ads offer and what you chose.</td></tr>
   <tr><td>Player type (Color Wizard Puzzle only)</td><td>A category your device calculates from the counters in section 2 (for example "casual" or "struggling") and whether you are in the comparison group. It is used to tune the game for groups of players, not for a specific person.</td></tr>
   <tr><td>Crash reports</td><td>When the app crashes or hits an error: the technical trace of the error, app version, device model, operating system version, and the device state at that moment (for example free memory, free storage, and screen orientation).</td></tr>
   <tr><td>Notification token (Color Wizard Puzzle only)</td><td>A random Firebase Cloud Messaging identifier used to send news to the app. It is only used if you allow notifications.</td></tr>
   <tr><td>Usage and device information</td><td>Number and length of sessions, app version, device model, operating system, language, and approximate location (country or city) derived from the IP address.</td></tr>
 </table>
-<p>We use this information only to produce statistics about the games and to fix errors. The apps send no name, email, or contacts, and we do not sell this information. Google processes it as our service provider under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, and it is encrypted in transit. Where required by law (European Economic Area, United Kingdom, Switzerland), the choices you make in the consent message also apply to Google Analytics through Google Consent Mode, and crash reports are only sent once you have answered that message.</p>
+<p>We use this information only to produce statistics about the games and to fix errors. The apps send no name, email, or contacts, and we do not sell this information. Google processes it as our service provider under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, and it is encrypted in transit. Where required by law (European Economic Area, United Kingdom, Switzerland), the choices you make in the consent message also apply to Google Analytics through Google Consent Mode, and crash reports are only sent once you have answered that message, except in Color Wizard Puzzle, Tile Wizard Match, and Block Wizard Blast!, which send them from the first time you open the app so we can find errors at startup.</p>
 
 <h2>5. In-app purchases (Google Play)</h2>
 <p>Purchases are handled by Google Play Billing. Google processes your payment under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. The app only receives confirmation of which product you bought and a purchase token, which it keeps on your device to deliver and restore your items.</p>
@@ -112,10 +114,11 @@ Last updated: December 27, 2026</p>
   <li><strong>Advertising ID:</strong> used by the Google Mobile Ads SDK as described above.</li>
   <li><strong>Google Play billing:</strong> for in-app purchases.</li>
   <li><strong>Notifications (Color Wizard Puzzle):</strong> on Android 13 or later the app asks after you win a few levels. You can decline or change it in the app's <em>Settings → Notifications</em> or in Android settings.</li>
+  <li><strong>Notifications (Tile Wizard Match and Block Wizard Blast!):</strong> on Android 13 or later the app asks after your first level or the tutorial (and once more a week later if you did not allow it), or when you tap "Notify me" on a game that is not out yet. On earlier versions of Android, notifications are on by default. You can turn them off at any time in Android settings.</li>
   <li><strong>Notifications (2048 Simple):</strong> on Android 13 or later the app asks only if you choose "notify me" for a game that is not out yet, in <em>Settings → More games</em>. If you decline, the app tells you on screen instead. You can change it in Android settings.</li>
-  <li><strong>Run at startup (Color Wizard Puzzle and 2048 Simple):</strong> so scheduled reminders stay active if you restart your phone.</li>
+  <li><strong>Run at startup:</strong> so scheduled reminders stay active if you restart your phone.</li>
 </ul>
-<p>The apps do not request location, camera, microphone, contacts, or storage permissions. When you share a result, Android's own share menu opens and you choose where it goes; the app does not read your contacts or other apps. 2048 Simple only checks whether other SB33 Games games are installed, to know which ones to show under <em>More games</em>; that information stays on your device.</p>
+<p>The apps do not request location, camera, microphone, contacts, or storage permissions. When you share a result, Android's own share menu opens and you choose where it goes; the app does not read your contacts or other apps. Color Wizard Puzzle, Tile Wizard Match, and Block Wizard Blast! only check whether other SB33 Games games are installed, to know which ones to show you and to give you a one-time welcome gift if you already have another; they do not send us which games you have, only that you received the gift. 2048 Simple only checks whether other SB33 Games games are installed, to know which ones to show under <em>More games</em>; that information stays on your device.</p>
 
 <h2>7. Children</h2>
 <p>The apps are intended for players aged 13 and over and are not directed to children under 13. We do not knowingly collect personal information from children under 13. If you believe a child under 13 has provided personal information through an app, contact us and we will help remove it.</p>
@@ -133,7 +136,7 @@ Last updated: December 27, 2026</p>
 <p>Depending on where you live, you may have rights to access, correct, or delete personal data, or to object to its processing. For data processed by Google, use Google's tools or contact Google. For any question about our apps, contact us at the address below.</p>
 
 <h2>10. Changes to this policy</h2>
-<p>If an app starts handling data differently, we will update this page and the "Last updated" date above. December 1, 2026: added Google Firebase. December 2, 2026: notifications (local reminders and Firebase Cloud Messaging), Daily Challenge streak, play counters, and player type. December 3, 2026: remove-ads offer. December 5, 2026: the in-game currency in Color Wizard Puzzle is now called Gems (formerly Essences). December 8, 2026: this policy now covers Color Wizard Puzzle, Tile Wizard Match, and Block Wizard Blast!; added Firebase Crashlytics (Tile Wizard Match and Block Wizard Blast!); "Remove ads" removes the banner and the ads between levels, and reward videos stay available. December 9, 2026: Color Wizard Puzzle also uses Firebase Crashlytics. December 27, 2026: this policy also covers 2048 Simple.</p>
+<p>If an app starts handling data differently, we will update this page and the "Last updated" date above. December 1, 2026: added Google Firebase. December 2, 2026: notifications (local reminders and Firebase Cloud Messaging), Daily Challenge streak, play counters, and player type. December 3, 2026: remove-ads offer. December 5, 2026: the in-game currency in Color Wizard Puzzle is now called Gems (formerly Essences). December 8, 2026: this policy now covers Color Wizard Puzzle, Tile Wizard Match, and Block Wizard Blast!; added Firebase Crashlytics (Tile Wizard Match and Block Wizard Blast!); "Remove ads" removes the banner and the ads between levels, and reward videos stay available. December 9, 2026: Color Wizard Puzzle also uses Firebase Crashlytics. December 27, 2026: this policy also covers 2048 Simple; added notifications (Tile Wizard Match and Block Wizard Blast!) and the check for other SB33 Games games on your device; crash reports in Color Wizard Puzzle, Tile Wizard Match, and Block Wizard Blast! no longer wait for your answer to the consent message.</p>
 
 <h2>11. Contact</h2>
 <p>Email: <a href="mailto:SB33.games@gmail.com">SB33.games@gmail.com</a></p>
